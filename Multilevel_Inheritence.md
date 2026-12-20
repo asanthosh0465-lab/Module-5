@@ -27,30 +27,74 @@ To write a Python program that uses multilevel inheritance to get and display a 
 
 ## Program
 class Parent:
-   def __init__(self,name):
-     self.name = name
-   def getName(self):
-     return self.name
+
+    def __init__(self, name):
+    
+        self.name = name
+        
+
+    def getName(self):
+    
+        return self.name
+        
+
 class Child(Parent):
-   def __init__(self,name,age):
-     Parent.__init__(self,name)
-     self.age = age
-   def getAge(self):
-     return self.age
+
+    def __init__(self, name, age):
+    
+        super().__init__(name)
+        
+        self.age = age
+        
+
+    def getAge(self):
+    
+        return self.age
+        
+
 class Grandchild(Child):
-   def __init__(self,name,age,location):
-     Child.__init__(self,name,age)
-     self.location=location
-   def getLocation(self):
-     return self.location
-name=input()
-age=int(input())
-loc=input()
-gc = Grandchild(name,age,loc)
-print(gc.getName(), gc.getAge(), gc.getLocation())
+
+    def __init__(self, name, age, location):
+    
+        super().__init__(name, age)
+        
+        self.location = location
+        
+
+    def getLocation(self):
+    
+        return self.location
+        
+
+name = input("Enter name: ")
+
+age = int(input("Enter age: "))
+
+location = input("Enter location: ")
+
+
+obj = Grandchild(name, age, location)
+
+
+print("Name:", obj.getName())
+
+print("Age:", obj.getAge())
+
+print("Location:", obj.getLocation())
+
 
 ## Sample Output
-<img width="584" height="181" alt="image" src="https://github.com/user-attachments/assets/43ae5755-8821-43de-ac48-a46cb86bbd33" />
+Enter name: Santhosh
+
+Enter age: 19
+
+Enter location: Chennai
+
+Name: Santhosh
+
+Age: 19
+
+Location: Chennai
 
 # RESULT:
-The code is verified successfully.
+Thus, the Python program to demonstrate multilevel inheritance was executed successfully.
