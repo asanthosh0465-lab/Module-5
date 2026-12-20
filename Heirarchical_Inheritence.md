@@ -31,45 +31,85 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
+class Details:
 
-#Single inheritance in python
-#Base class
-
-class Details(object): 
-#Constructor 
-    def __init__(self, name, id): 
-        self.name = name 
-        self.id = id
-#To fetch employee details 
-    def Employee_Details(self): 
+    def __init__(self, name, age):
     
-        return self.id , self.name
-#derived class or the sub class
-class Patient_details(Employee_details):
-
-    # To check if this  is a valid employee 
-    
-    def Employee_check(self): 
-    
-        if self.id > 500000:
+        self.name = name
         
-           return " Valid Employee "
-           
-        else:
+        self.age = age
         
-           return " Invalid Employee "
-           
-#Driver code 
-id=int(input())
 
-name=input()
+class Employee(Details):
 
-Employee1 = Patient_details( name , id)  # parent class object
+    def __init__(self, name, age, employee_id, department):
+    
+        super().__init__(name, age)
+        
+        self.employee_id = employee_id
+        
+        self.department = department
+        
 
-print( Employee1.Employee_Details() , Employee1.Employee_check() ) 
+    def getEmployeeDetails(self):
+    
+        print("Employee Name:", self.name)
+        
+        print("Age:", self.age)
+        
+        print("Employee ID:", self.employee_id)
+        
+        print("Department:", self.department)
+        
+
+class Patient(Details):
+
+    def __init__(self, name, age, patient_id, disease):
+    
+        super().__init__(name, age)
+        
+        self.patient_id = patient_id
+        
+        self.disease = disease
+        
+
+    def getPatientDetails(self):
+    
+        print("Patient Name:", self.name)
+        
+        print("Age:", self.age)
+        
+        print("Patient ID:", self.patient_id)
+        
+        print("Disease:", self.disease)
+        
+
+e = Employee("Arun", 25, 101, "IT")
+
+p = Patient("Kumar", 40, 201, "Fever")
+
+
+e.getEmployeeDetails()
+
+p.getPatientDetails()
+
 
 ## Sample Output
-<img width="811" height="229" alt="image" src="https://github.com/user-attachments/assets/1bde5209-e652-41d9-988f-bcd833248085" />
+Employee Name: Arun
+
+Age: 25
+
+Employee ID: 101
+
+Department: IT
+
+Patient Name: Kumar
+
+Age: 40
+
+Patient ID: 201
+
+Disease: Fever
 
 # RESULT:
-Thus the output is verified.
+: Thus, the Python program to demonstrate hierarchical inheritance was executed successfully.
